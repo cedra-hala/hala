@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALA حلا - اطلب حلو</title>
+<style>
+body{font-family:system-ui;background:#1a120b;color:#fff;margin:0;padding:16px}
+h1{color:#f5c86e;text-align:center;font-size:42px}
+.card{background:#fff;color:#222;border-radius:16px;padding:14px;margin:12px 0}
+button{background:#f5c86e;border:0;padding:12px;border-radius:12px;font-weight:900;width:100%;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<h1>HALA حلا</h1>
+<p style="text-align:center">من بيتنا لبيتكن - 24/24 - كاش بس - +961 78802565</p>
+<div class="card">
+<h3>اطلب هلق</h3>
+<label>الصنف</label>
+<select id="item">
+<option>كنافة نابلسية - 6$</option>
+<option>كنافة بالجبن - 7$</option>
+<option>حلاوة الجبن - 5$</option>
+<option>بقلاوة مشكلة كيلو - 25$</option>
+<option>براوني - 4$</option>
+<option>قهوة - 3$</option>
+</select>
+<label>الاسم</label><input id="name" placeholder="سيدرا">
+<label>التلفون</label><input id="phone" placeholder="78802565">
+<label>المنطقة</label>
+<select id="area">
+<option>بيروت</option><option>طرابلس</option><option>عكار</option>
+<option>الكورة</option><option>جبيل</option><option>كسروان</option>
+<option>المتن</option><option>بعبدا</option><option>الشوف</option>
+<option>صيدا</option><option>صور</option><option>النبطية</option>
+<option>بعلبك</option><option>زحلة</option><option>البقاع</option>
+</select>
+<label>العنوان - بيقبل Plus Code</label>
+<textarea id="addr" placeholder="CR2H+3XX Ras Masqa El Jnoubiyeh 34.4002379, 35.8299699"></textarea>
+<button onclick="send()">اطلب على واتساب - من عيوني</button>
+<p id="preview"></p>
+</div>
+<script>
+function send(){
+let p=document.getElementById('phone').value.replace(/[^0-9]/g,'');
+if(p.startsWith('0')) p=p.slice(1);
+if(!p.startsWith('961')) p='961'+p;
+let phone='+'+p;
+let msg='مرحبا حلا! بدي أكّد هالطلب:\n• '+document.getElementById('item').value+'\nالاسم: '+document.getElementById('name').value+'\nالتلفون: '+phone+'\nالمنطقة: '+document.getElementById('area').value+'\nالعنوان: '+document.getElementById('addr').value;
+document.getElementById('preview').innerText=msg;
+window.open('https://wa.me/96178802565?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
