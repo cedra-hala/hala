@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALA - لوحة صاحب المحل</title>
+<style>
+body{font-family:system-ui;background:#111;color:#fff;margin:0;padding:16px}
+h1{color:#f5c86e}
+.card{background:#222;border-radius:16px;padding:14px;margin:12px 0}
+button{background:#f5c86e;border:0;padding:12px;border-radius:12px;font-weight:900;width:100%;margin:6px 0}
+input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;box-sizing:border-box}
+.hide{display:none}
+</style>
+</head>
+<body>
+<h1>لوحة صاحب المحل - HALA حلا</h1>
+<p>هيدا رابطك انتي وبيّك بس - سري. ما تبعتيه للزباين.</p>
+<p>رقم الشغل: +961 78802565</p>
+<div id="login" class="card">
+<h3>دخول صاحب المحل</h3>
+<p>الرمز: 7880</p>
+<input id="pin" placeholder="حطي الرمز 7880">
+<button onclick="login()">فوت على اللوحة</button>
+</div>
+<div id="dash" class="hide">
+<div class="card">
+<h3>المحل</h3>
+<select><option>فاتح - 24/24</option><option>مسكر - قريبا عم نجهز</option></select>
+<button onclick="msg('حفظت حالة المحل')">احفظ حالة المحل</button>
+</div>
+<div class="card">
+<h3>ظبط المينيو - بيبين برابط الزبونات</h3>
+<label>الصنف</label><input value="كنافة نابلسية">
+<label>السعر $</label><input value="6">
+<label>الجملة</label><input value="كنافة سخنة بجبن نابلسي">
+<button onclick="msg('تم حفظ تعديل المينيو - رح يبين برابط الزبونات')">احفظ تعديل المينيو</button>
+<button onclick="msg('تم شيل الصنف من رابط الزبونات')">اخفي / شيلي الصنف</button>
+</div>
+<div class="card">
+<h3>الطلبات</h3>
+<p>الطلبات بتوصلك على واتساب +961 78802565</p>
+<button onclick="msg('تم حذف كل الطلبات التجريبية')">حذف كل الطلبات التجريبية</button>
+</div>
+<div class="card">
+<h3>جمل HALA AI</h3>
+<input value="من عيوني">
+<button onclick="msg('تم حفظ جملة HALA AI')">احفظ جملة AI</button>
+</div>
+<p id="m" style="color:#f5c86e"></p>
+</div>
+<script>
+function login(){if(document.getElementById('pin').value==='7880'){document.getElementById('login').classList.add('hide');document.getElementById('dash').classList.remove('hide');}else{alert('الرمز غلط - جربي 7880')}}
+function msg(t){document.getElementById('m').innerText=t}
+</script>
+</body>
+</html>
