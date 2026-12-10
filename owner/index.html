@@ -11,6 +11,9 @@ h1{color:#f5c86e}
 button{background:#f5c86e;border:0;padding:12px;border-radius:12px;font-weight:900;width:100%;margin:6px 0}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;box-sizing:border-box}
 .hide{display:none}
+.itemBox{background:#333;border-radius:12px;padding:12px;margin:10px 0}
+.del{background:#ff6b6b;color:#fff}
+.add{background:#25D366;color:#fff}
 </style>
 </head>
 <body>
@@ -35,13 +38,11 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;bo
 <button onclick="saveBrand()">احفظ الاسم والرقم والعنوان</button>
 </div>
 <div class="card">
-<h3>ظبط المينيو - بيبين برابط الزبونات دغري</h3>
-<label>الصنف</label><input id="itemName" value="كنافة نابلسية">
-<label>السعر $</label><input id="itemPrice" value="6">
-<label>الجملة</label><input id="itemDesc" value="كنافة سخنة بجبن نابلسي">
-<button onclick="saveMenu()">احفظ تعديل المينيو</button>
-<button onclick="addItem()">زيد صنف جديد</button>
-<button onclick="delItem()">اخفي / شيلي الصنف</button>
+<h3>كل الأصناف - بيبينو برابط الزبونات دغري</h3>
+<p>هون بتشوفي كل الأصناف، مش بس الكنافة. بتقدري تعدلي أي صنف، تحذفيه، أو تزيدي جديد.</p>
+<div id="menuList"></div>
+<button class="add" onclick="addItem()">+ زيد صنف جديد</button>
+<button onclick="saveAll()">احفظ كل الأصناف</button>
 </div>
 <div class="card">
 <h3>الطلبات</h3>
@@ -57,15 +58,14 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;bo
 <button onclick="openCust()">شوف موقع الزبونات</button>
 </div>
 <script>
-function getData(){try{let d=JSON.parse(localStorage.getItem('hala_data'));if(d) return d;}catch(e){}return {brand:'7ALA حلى',phone:'+961 78802565',addr:'CR2H+3XX Ras Masqa El Jnoubiyeh 34.4002379, 35.8299699 34°24\'00.9"N 35°49\'47.9"E',menu:[{name:'كنافة نابلسية',price:6,desc:'كنافة سخنة بجبن نابلسي'}],ai:'أهلا بحلى'};}
+function getData(){try{let d=JSON.parse(localStorage.getItem('hala_data'));if(d) return d;}catch(e){}return {brand:'7ALA حلى',phone:'+961 78802565',addr:'CR2H+3XX Ras Masqa El Jnoubiyeh 34.4002379, 35.8299699 34°24\'00.9"N 35°49\'47.9"E',menu:[{name:'كنافة نابلسية',price:6,desc:'كنافة سخنة بجبن نابلسي'},{name:'بقلاوة مشكلة كيلو',price:25,desc:'بقلاوة مشكلة فاخرة'},{name:'حلاوة الجبن',price:5,desc:'حلاوة الجبن طازة'}],ai:'أهلا بحلى'};}
 let data=getData();
 function login(){if(document.getElementById('pin').value==='7880'){document.getElementById('login').classList.add('hide');document.getElementById('dash').classList.remove('hide');fill();}else{alert('الرمز غلط - جربي 7880')}}
-function fill(){document.getElementById('brand').value=data.brand;document.getElementById('phone').value=data.phone;document.getElementById('addr').value=data.addr;document.getElementById('aiPhrase').value=data.ai;if(data.menu[0]){document.getElementById('itemName').value=data.menu[0].name;document.getElementById('itemPrice').value=data.menu[0].price;document.getElementById('itemDesc').value=data.menu[0].desc;}}
-function saveAll(){localStorage.setItem('hala_data',JSON.stringify(data));msg('تم الحفظ! موقع الزبونات تحدث دغري - موقعين مفصولين بالواجهة، مربوطين بنفس السيرفر');}
+function fill(){document.getElementById('brand').value=data.brand;document.getElementById('phone').value=data.phone;document.getElementById('addr').value=data.addr;document.getElementById('aiPhrase').value=data.ai;renderMenu();}
+function renderMenu(){let c=document.getElementById('menuList');c.innerHTML='';data.menu.forEach((it,i)=>{c.innerHTML+=`<div class="itemBox"><label>الصنف ${i+1}</label><input value="${it.name}" onchange="data.menu[${i}].name=this.value"><label>السعر $</label><input type="number" value="${it.price}" onchange="data.menu[${i}].price=Number(this.value)"><label>الجملة</label><input value="${it.desc}" onchange="data.menu[${i}].desc=this.value"><button class="del" onclick="data.menu.splice(${i},1);renderMenu();saveAll()">حذف هالصنف</button></div>`;});}
+function addItem(){data.menu.push({name:'صنف جديد',price:5,desc:'وصف الصنف'});renderMenu();}
+function saveAll(){localStorage.setItem('hala_data',JSON.stringify(data));msg('تم الحفظ! كل الأصناف تحدثت برابط الزبونات دغري - موقعين مفصولين بالواجهة، مربوطين بنفس السيرفر');}
 function saveBrand(){data.brand=document.getElementById('brand').value;data.phone=document.getElementById('phone').value;data.addr=document.getElementById('addr').value;saveAll();}
-function saveMenu(){data.menu[0]={name:document.getElementById('itemName').value,price:Number(document.getElementById('itemPrice').value),desc:document.getElementById('itemDesc').value};saveAll();}
-function addItem(){data.menu.push({name:document.getElementById('itemName').value,price:Number(document.getElementById('itemPrice').value),desc:document.getElementById('itemDesc').value});saveAll();}
-function delItem(){data.menu.shift();saveAll();}
 function saveAI(){data.ai=document.getElementById('aiPhrase').value;saveAll();}
 function openCust(){window.open('../customers/','_blank');}
 function msg(t){document.getElementById('m').innerText=t}
