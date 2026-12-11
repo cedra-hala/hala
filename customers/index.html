@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HALA حلا - اطلب حلو</title>
+<title>7ALA حلى - اطلب حلو</title>
 <style>
 body{font-family:system-ui;background:#1a120b;color:#fff;margin:0;padding:16px}
 h1{color:#f5c86e;text-align:center;font-size:42px}
 .card{background:#fff;color:#222;border-radius:16px;padding:14px;margin:12px 0}
 button{background:#f5c86e;border:0;padding:12px;border-radius:12px;font-weight:900;width:100%;margin-top:8px}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;box-sizing:border-box}
+.itemRow{display:flex;justify-content:space-between;padding:8px;border-bottom:1px dashed #eee}
 </style>
 </head>
 <body>
-<h1>HALA حلا</h1>
-<p style="text-align:center">من بيتنا لبيتكن - 24/24 - كاش بس - +961 78802565</p>
+<h1 id="brandTitle">7ALA حلى</h1>
+<p style="text-align:center" id="topLine">من بيتنا لبيتكن - 24/24 - كاش بس - +961 78802565</p>
+<div class="card">
+<h3>المينيو - حلى</h3>
+<div id="menuList"></div>
+</div>
 <div class="card">
 <h3>اطلب هلق</h3>
 <label>الصنف</label>
-<select id="item">
-<option>كنافة نابلسية - 6$</option>
-<option>كنافة بالجبن - 7$</option>
-<option>حلاوة الجبن - 5$</option>
-<option>بقلاوة مشكلة كيلو - 25$</option>
-<option>براوني - 4$</option>
-<option>قهوة - 3$</option>
-</select>
+<select id="item"></select>
 <label>الاسم</label><input id="name" placeholder="سيدرا">
 <label>التلفون</label><input id="phone" placeholder="78802565">
 <label>المنطقة</label>
@@ -38,19 +36,33 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </select>
 <label>العنوان - بيقبل Plus Code</label>
 <textarea id="addr" placeholder="CR2H+3XX Ras Masqa El Jnoubiyeh 34.4002379, 35.8299699"></textarea>
-<button onclick="send()">اطلب على واتساب - من عيوني</button>
+<button onclick="send()">اطلب على واتساب</button>
 <p id="preview"></p>
 </div>
 <script>
+function getData(){try{let d=JSON.parse(localStorage.getItem('hala_data'));if(d) return d;}catch(e){}return {brand:'7ALA حلى',phone:'+961 78802565',addr:'CR2H+3XX Ras Masqa El Jnoubiyeh 34.4002379, 35.8299699 34°24\'00.9"N 35°49\'47.9"E',menu:[{name:'كنافة نابلسية',price:6,desc:'كنافة سخنة بجبن نابلسي'},{name:'كنافة بالجبن',price:7,desc:'كنافة بالجبن'},{name:'حلاوة الجبن',price:5,desc:'حلاوة الجبن طازة'},{name:'بقلاوة مشكلة كيلو',price:25,desc:'بقلاوة مشكلة فاخرة'},{name:'براوني',price:4,desc:'براوني شوكولا'},{name:'قهوة',price:3,desc:'قهوة'}],ai:'أهلا بحلى'};}
+let data=getData();
+function render(){
+document.getElementById('brandTitle').innerText=data.brand;
+document.getElementById('topLine').innerText='من بيتنا لبيتكن - 24/24 - كاش بس - '+data.phone;
+let m=document.getElementById('menuList');m.innerHTML='';
+let sel=document.getElementById('item');sel.innerHTML='';
+data.menu.forEach(it=>{
+m.innerHTML+=`<div class="itemRow"><span>${it.name}</span><span>${it.price}$</span></div>`;
+let o=document.createElement('option');o.text=`${it.name} - ${it.price}$`;o.value=`${it.name} - ${it.price}$`;sel.appendChild(o);
+});
+}
 function send(){
 let p=document.getElementById('phone').value.replace(/[^0-9]/g,'');
 if(p.startsWith('0')) p=p.slice(1);
 if(!p.startsWith('961')) p='961'+p;
 let phone='+'+p;
-let msg='مرحبا حلا! بدي أكّد هالطلب:\n• '+document.getElementById('item').value+'\nالاسم: '+document.getElementById('name').value+'\nالتلفون: '+phone+'\nالمنطقة: '+document.getElementById('area').value+'\nالعنوان: '+document.getElementById('addr').value;
+let msg='مرحبا حلى! بدي أكّد هالطلب:\n• '+document.getElementById('item').value+'\nالاسم: '+document.getElementById('name').value+'\nالتلفون: '+phone+'\nالمنطقة: '+document.getElementById('area').value+'\nالعنوان: '+document.getElementById('addr').value;
 document.getElementById('preview').innerText=msg;
 window.open('https://wa.me/96178802565?text='+encodeURIComponent(msg),'_blank');
 }
+render();
+window.addEventListener('storage',()=>{data=getData();render();});
 </script>
 </body>
 </html>
